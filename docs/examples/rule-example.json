@@ -1,0 +1,38 @@
+{
+  "contractVersion": "1.0.0",
+  "rulesVersion": "COMMON-v0.1",
+  "sources": [
+    {"id":"COMMON-G03","title":"共同办理框架","locator":"G03、§6"},
+    {"id":"COMMON-G08","title":"共同办理框架","locator":"G08、§9"}
+  ],
+  "rules": [
+    {"id":"G03-01","sourceRefs":["COMMON-G03"]},
+    {"id":"G03-02","sourceRefs":["COMMON-G03"]},
+    {"id":"G08-01","sourceRefs":["COMMON-G08"]}
+  ],
+  "nodes": [
+    {
+      "id":"DEMO-CHECK", "stageId":"G03", "title":"核查模拟记录", "question":"是否已有支持争议日期的模拟历史记录？",
+      "materials":[{"name":"模拟历史记录","purpose":"核对争议日期及事项对应关系","ifMissing":"登记缺项，补齐后回本节点"}],
+      "options":[
+        {"id":"supported","kind":"navigate","label":"材料支持当前核查","ruleId":"G03-01","actionText":"查看阶段小结","nextNodeId":"DEMO-SUMMARY","requiresMaterials":["SIM-HISTORY"],"statusPatch":{"evidenceStatus":"sufficient","reviewStatus":"reviewed"},"recordText":"已核查模拟历史记录，并保留材料引用。"},
+        {"id":"missing","kind":"requestEvidence","label":"登记历史记录缺项","ruleId":"G03-02","actionText":"建立补查待办并查看阶段小结","nextNodeId":"DEMO-SUMMARY","statusPatch":{"evidenceStatus":"insufficient","reviewStatus":"pendingEvidence"},"task":{"key":"check-history","ownerRole":"模拟核查人","missingMaterials":["SIM-HISTORY"],"returnNodeId":"DEMO-CHECK"},"recordText":"历史记录待补，保留补查待办与返回位置。"}
+      ]
+    },
+    {
+      "id":"DEMO-SUMMARY","stageId":"G08","title":"阶段小结","question":"本次已查到什么，哪些事项还需要跟进？",
+      "materials":[],
+      "options":[{"id":"summarize","kind":"stageSummary","label":"登记阶段小结","ruleId":"G08-01","actionText":"查看本工单各事项与未决任务","recordText":"已登记阶段小结，原事项状态与待办继续保留。"}]
+    }
+  ],
+  "cases":[
+    {
+      "caseId":"SIM-FDE-INTERFACE","title":"两节点接口模拟工单","simulated":true,"scenarioVersion":"1.0.0","platformStatus":"平台显示结束",
+      "items":[
+        {"itemId":"history","title":"核对模拟历史记录","ownerRole":"模拟核查人","startNodeId":"DEMO-CHECK","materialRefs":[],"dependencies":["SIM-HISTORY"]},
+        {"itemId":"independent","title":"独立事项","ownerRole":"模拟复核人","startNodeId":"DEMO-SUMMARY","status":{"evidenceStatus":"sufficient","businessStatus":"completed","reviewStatus":"reviewed"}}
+      ],
+      "materials":[{"id":"SIM-HISTORY","name":"模拟历史记录","simulated":true,"eventAt":"2026-12-01T09:00:00+08:00","summary":"仅供接口演练的预设历史记录。","proves":"演练事项和历史日期的对应关系","limits":"不能证明任何真实银行业务或独立事项的结果"}]
+    }
+  ]
+}

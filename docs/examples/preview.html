@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FDE 两节点接口演练</title>
+  <style>
+    body { font: 1rem/1.55 system-ui, sans-serif; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; }
+    button { font: inherit; margin: .25rem .5rem .25rem 0; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #f4f7fb; padding: .8rem; }
+  </style>
+</head>
+<body>
+  <h1>两节点接口演练</h1>
+  <p>课程原型，使用预设模拟材料。</p>
+  <p id="notice" role="status" aria-live="polite"></p>
+  <nav id="items" aria-label="事项"></nav>
+  <h2 id="title"></h2>
+  <p id="question"></p>
+  <ul id="materials"></ul>
+  <div id="options"></div>
+  <div id="tasks"></div>
+  <button id="save" disabled>保存当前进度</button>
+  <button id="reset" disabled>重置本工单</button>
+  <details open><summary>事项状态、待办与操作记录</summary><pre id="summary"></pre></details>
+  <script type="module">
+    import { loadWorkbench } from '../../src/main.js';
+
+    const element = (id) => document.getElementById(id);
+    const notice = element('notice');
+    const caseId = 'SIM-FDE-INTERFACE';
+
+    function button(label, action, reason) {
+      const control = document.createElement('button');
+      control.type = 'button';
+      control.textContent = label;
+      if (reason) {
+        const group = document.createElement('span');
+        control.disabled = true;
+        group.append(control, document.createTextNode(reason + ' '));
+        return group;
+      }
+      control.onclick = action;
+      return control;
+    }
+
+    try {
+      const workbench = await loadWorkbench(new URL('./rule-example.json', import.meta.url));
+      function render() {
+        const { item, node, options } = workbench.getView();
+        const summary = workbench.getSummary();
+        element('title').textContent = node.title;
+        element('question').textContent = node.question;
+        element('materials').replaceChildren(...node.materials.map((material) => {
+          const row = document.createElement('li');
+          row.textContent = `${material.name} · ${material.purpose} · ${material.ifMissing}`;
+          return row;
+        }));
+        element('items').replaceChildren(...summary.items.map((entry) => button(entry.title, () => {
+          workbench.selectItem(entry.itemId);
+          render();
+        })));
+        element('options').replaceChildren(...options.map((option) => button(option.label, () => run(() =>
+          workbench.submit({ itemId: item.itemId, nodeId: node.id, optionId: option.id })), option.unavailableReason)));
+        element('tasks').replaceChildren(...summary.tasks.filter((task) => task.kind === 'evidence').map((task) =>
+          button('加入模拟补充材料并返回核查', () => run(() => workbench.resolveEvidence({ taskId: task.taskId, materialRefs: task.missingMaterials })))));
+        element('summary').textContent = JSON.stringify(summary, null, 2);
+        element('save').disabled = false;
+      }
+
+      function run(action) {
+        try {
+          const result = action();
+          notice.textContent = result.entry?.recordText ?? result.message ?? '';
+          render();
+        } catch (error) { notice.textContent = error.message; }
+      }
+
+      const opened = workbench.openCase(caseId);
+      notice.textContent = opened.message ?? (opened.status === 'restored' ? '已恢复保存的工单。' : '已打开模拟工单。');
+      if (['started', 'restored'].includes(opened.status)) render();
+
+      element('save').onclick = () => {
+        const result = workbench.save();
+        notice.textContent = result.message ?? '已保存，可刷新网页验证恢复。';
+      };
+      element('reset').disabled = false;
+      element('reset').onclick = () => {
+        if (!window.confirm('清除这个模拟工单的暂存记录并重新开始？')) return;
+        const result = workbench.resetCase(caseId, { confirmed: true });
+        notice.textContent = result.message ?? '已重开模拟工单。';
+        if (result.status === 'started') render();
+      };
+    } catch (error) { notice.textContent = error.message; }
+  </script>
+</body>
+</html>
