@@ -1,16 +1,17 @@
-# webank-fde-demo
+# 投诉办理复核交互手册
 
-微众 FDE 投诉办理工作手册课程原型。使用模拟工单演练如何逐项看材料、记录核查、补查返回、跨模块协作和查看阶段小结。业务口径以 COMMON-v0.1 共同办理框架为准，规则编号与统一规则表对照。
+微众 FDE 课程研究原型。员工按事项对照预设的办理记录，查看检查要求和证据，确认复核结果并跟进未完成任务。业务口径以 COMMON-v0.1 共同办理框架为准，规则编号与统一规则表对照。
 
-## 当前可用内容
+## v2 界面小样
 
-- 公共数据接口 `1.0.0` 候选版，等待组内确认后冻结。[数据接口与组员接入说明](docs/data-contract.md)
-- 共用程序和两节点接口演练。示例验证核查、补查、返回、暂存和阶段小结，自动测试另验证协作任务去重、回传及依赖重评。[示例预期](docs/examples/expected-record.md)
-- ABCD 集成页面由各模块合并后统一验收。本分支的预览地址是两节点技术小样。正式网站地址在整站发布后登记。
+- 首页的「对照办理记录进行复核」和「使用模拟案例学习」都可选择 D 模拟记录包并进入共用工作台。A、B、C 在案例学习页待接入。
+- D 片段可核查历史授权，预览缺证或范围不匹配分支，确认后记录，补证回原检查点，最后阅读办理复核小结。当前权限和退款作为同一工单里的独立事项。
+- 共用接口候选版 `1.0.0` 与两节点技术示例见 [数据接口](docs/data-contract.md)和[技术示例预期](docs/examples/expected-record.md)。D/C 签收和回传有独立程序验证，页面走查待相应模块接入。
+- 产品口径、视觉和测试分别见 [PRD](docs/prd.md)、[Design](docs/design.md)和 [Checklist](docs/checklist.md)。
 
 ## 运行与验收
 
-在仓库根目录启动 HTTP 服务，再打开 `http://localhost:8000/docs/examples/preview.html`。本地端口可按实际情况调整。
+在仓库根目录启动 HTTP 服务，再打开 `http://localhost:8000/`。技术示例另有 `docs/examples/preview.html` 页面。
 
 ```powershell
 python -m http.server 8000
@@ -19,7 +20,7 @@ python -m http.server 8000
 自动验证使用 Node.js 22，无需安装项目依赖。
 
 ```powershell
-node --test docs/examples/verify-core.mjs
+node --test docs/examples/verify-core.mjs docs/examples/verify-review-v2.mjs
 ```
 
 ## 首版分工
