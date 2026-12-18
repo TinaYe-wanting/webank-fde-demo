@@ -1,0 +1,68 @@
+{
+  "contractVersion": "1.0.0",
+  "rulesVersion": "COMMON-v0.1",
+  "sources": [
+    {"id":"COMMON-G08","title":"共同办理框架","locator":"G08 与阶段小结"},
+    {"id":"D-PREVIEW","title":"案例 D 办理手册与统一规则表","locator":"D02–D06，走查 V04（T02 模拟）"}
+  ],
+  "rules": [
+    {"id":"D02-1","sourceRefs":["D-PREVIEW"]},
+    {"id":"D03-2","sourceRefs":["D-PREVIEW"]},
+    {"id":"D03-3","sourceRefs":["D-PREVIEW"]},
+    {"id":"D05-2","sourceRefs":["D-PREVIEW"]},
+    {"id":"D06-2","sourceRefs":["D-PREVIEW"]},
+    {"id":"G08-01","sourceRefs":["COMMON-G08"]}
+  ],
+  "nodes": [
+    {
+      "id":"SIM-D03", "stageId":"G03", "title":"核对扣款当天的授权", "question":"这笔扣款涉及模拟账户 B。扣款当时有无覆盖账户 B 的授权记录？",
+      "materials":[{"name":"扣款当时的协议或签约记录","purpose":"核对协议的账户范围、签约时间与争议扣款是否对应。","ifMissing":"登记缺项，补到历史授权记录后回到本节点。"}],
+      "options":[
+        {"id":"missing","kind":"requestEvidence","label":"登记缺项：缺少扣款当时的授权记录","ruleId":"D03-3","actionText":"建立授权补查待办。交易、当前权限和退款继续按各自材料查看。","nextNodeId":"SIM-D04","statusPatch":{"evidenceStatus":"insufficient","reviewStatus":"pendingEvidence"},"task":{"key":"check-debit-authorization","ownerRole":"授权核查角色（模拟）","missingMaterials":["SIM-D-HISTORY"],"returnNodeId":"SIM-D03"},"recordText":"历史授权资料暂缺，已登记补查待办。"},
+        {"id":"mismatch","kind":"navigate","label":"记录核查结论：历史授权范围不匹配","ruleId":"D03-2","actionText":"记录模拟协议只覆盖账户 A，本笔扣款涉及账户 B。汇总各事项当前进展。","nextNodeId":"SIM-D-SUMMARY","requiresMaterials":["SIM-D-HISTORY","SIM-D-TXN"],"statusPatch":{"evidenceStatus":"sufficient","businessStatus":"completed","reviewStatus":"reviewed"},"recordText":"补证显示历史协议只覆盖模拟账户 A，与本笔扣款涉及的账户 B 不匹配。"}
+      ]
+    },
+    {
+      "id":"SIM-D04", "stageId":"G03", "title":"补查历史授权记录", "question":"待查的是扣款当天的授权范围。材料补入后返回原授权判断。", "showEvidenceAction":true,
+      "materials":[{"name":"模拟历史签约记录","purpose":"对照扣款对应的账户和时间。","ifMissing":"保留待办与回点，或先查看其他事项。"}],
+      "options":[{"id":"summarize-pending","kind":"navigate","label":"带着待办查看阶段小结","ruleId":"G08-01","actionText":"汇总现有记录，授权补查仍在待办里。","nextNodeId":"SIM-D-SUMMARY","recordText":"授权待补查，已查看阶段小结。"}]
+    },
+    {
+      "id":"SIM-D02", "stageId":"G03", "title":"核对争议扣款交易", "question":"模拟扣款流水是否能定位这笔争议交易？",
+      "materials":[{"name":"模拟交易流水","purpose":"核对交易编号、时间及账户。","ifMissing":"登记交易资料缺项。"}],
+      "options":[{"id":"match-transaction","kind":"navigate","label":"记录交易已定位","ruleId":"D02-1","actionText":"将对应流水关联到争议交易，查看阶段小结。","nextNodeId":"SIM-D-SUMMARY","requiresMaterials":["SIM-D-TXN"],"statusPatch":{"evidenceStatus":"sufficient","businessStatus":"completed","reviewStatus":"reviewed"},"recordText":"已在模拟交易流水定位争议扣款。"}]
+    },
+    {
+      "id":"SIM-D06", "stageId":"G06", "title":"核对当前扣款权限", "question":"当前扣款权限的调整是否已经生效？",
+      "materials":[{"name":"模拟权限生效回执","purpose":"核对当前调整的对象和生效时间。","ifMissing":"记录当前权限生效情况待核。"}],
+      "options":[{"id":"record-current-permission","kind":"navigate","label":"记录当前权限调整已生效","ruleId":"D06-2","actionText":"记录当前权限结果，查看阶段小结。","nextNodeId":"SIM-D-SUMMARY","requiresMaterials":["SIM-D-PERMISSION"],"statusPatch":{"evidenceStatus":"sufficient","businessStatus":"completed","reviewStatus":"reviewed"},"recordText":"模拟回执显示当前扣款权限调整已生效。"}]
+    },
+    {
+      "id":"SIM-D05", "stageId":"G06", "title":"查看退款执行进度", "question":"模拟退款任务当前执行到哪一步？",
+      "materials":[{"name":"模拟退款任务状态","purpose":"区分已形成退款安排、等待执行和实际退款。","ifMissing":"记录退款执行情况待核。"}],
+      "options":[{"id":"record-refund-pending","kind":"navigate","label":"记录退款待执行","ruleId":"D05-2","actionText":"保留退款执行跟进，查看阶段小结。","nextNodeId":"SIM-D-SUMMARY","requiresMaterials":["SIM-D-REFUND"],"statusPatch":{"evidenceStatus":"sufficient","businessStatus":"awaitingExecution","reviewStatus":"reviewed"},"recordText":"模拟退款任务已安排，当前仍待执行。"}]
+    },
+    {
+      "id":"SIM-D-SUMMARY", "stageId":"G08", "title":"查看案例 D 阶段进度", "question":"核查到哪一步，还有哪些事项要继续跟进？",
+      "materials":[],
+      "options":[{"id":"record-stage-summary","kind":"stageSummary","label":"登记阶段小结","ruleId":"G08-01","actionText":"留存各事项状态与待办，继续跟进未决事项。","recordText":"已登记阶段小结，现有办理记录和待办均可继续查看。"}]
+    }
+  ],
+  "cases":[
+    {
+      "caseId":"SIM-FDE-D-WORKBENCH","title":"案例 D · 扣款及授权争议","simulated":true,"scenarioVersion":"1.0.0","platformStatus":"模拟工单已登记",
+      "items":[
+        {"itemId":"authorization","title":"扣款当天的授权","ownerRole":"授权核查角色（模拟）","startNodeId":"SIM-D03","materialRefs":["SIM-D-TXN"],"dependencies":["SIM-D-HISTORY"]},
+        {"itemId":"transaction","title":"争议扣款交易","ownerRole":"交易核查角色（模拟）","startNodeId":"SIM-D02","materialRefs":["SIM-D-TXN"],"status":{"evidenceStatus":"sufficient","businessStatus":"completed","reviewStatus":"reviewed"},"completedLabel":"交易已定位"},
+        {"itemId":"current-permission","title":"当前扣款权限","ownerRole":"权限核验角色（模拟）","startNodeId":"SIM-D06","materialRefs":["SIM-D-PERMISSION"],"status":{"evidenceStatus":"sufficient","businessStatus":"completed","reviewStatus":"reviewed"},"completedLabel":"调整已生效"},
+        {"itemId":"refund","title":"退款执行","ownerRole":"退款执行角色（模拟）","startNodeId":"SIM-D05","materialRefs":["SIM-D-REFUND"],"status":{"evidenceStatus":"sufficient","businessStatus":"awaitingExecution","reviewStatus":"reviewed"},"nextAction":"跟进退款任务。取得模拟执行凭证后再核对实际到账。"}
+      ],
+      "materials":[
+        {"id":"SIM-D-TXN","name":"模拟交易流水","simulated":true,"eventAt":"2026-12-01T09:00:00+08:00","summary":"争议扣款来自模拟账户 B。","proves":"争议扣款的发生时间及对应账户 B。","limits":"流水只能定位交易，授权范围要由历史协议核对。"},
+        {"id":"SIM-D-HISTORY","name":"模拟历史签约记录","simulated":true,"eventAt":"2026-11-20T09:00:00+08:00","summary":"预设补证显示历史协议仅覆盖模拟账户 A。","proves":"扣款当天有效的所见历史协议仅覆盖账户 A，可与账户 B 的争议交易核对。","limits":"证明范围限于本演练提供的协议和争议交易。"},
+        {"id":"SIM-D-PERMISSION","name":"模拟权限生效回执","simulated":true,"eventAt":"2026-12-03T10:00:00+08:00","summary":"模拟账户 B 的扣款权限调整已生效。","proves":"当前扣款权限调整结果和生效时间。","limits":"生效时间晚于争议交易，只说明当前权限。"},
+        {"id":"SIM-D-REFUND","name":"模拟退款任务状态","simulated":true,"eventAt":"2026-12-04T11:00:00+08:00","summary":"模拟退款任务已安排，状态为待执行。","proves":"当前退款在等待执行。","limits":"实际退款与到账需要另看执行凭证。"}
+      ]
+    }
+  ]
+}
