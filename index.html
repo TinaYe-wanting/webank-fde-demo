@@ -18,33 +18,40 @@
   <main class="wrap" id="main">
     <section data-page="home" aria-labelledby="home-title">
       <div class="hero">
-        <div>
-          <h1 id="home-title" tabindex="-1">投诉办理交互流程手册</h1>
-          <p>对照投诉办理流程，查看可能遗漏的事项。<br>选择实际情况，找到相应动作和回查位置。</p>
-          <a class="button primary" href="#guide">进入流程手册</a>
-        </div>
-        <div class="hero-map" aria-label="办理路径预览">
-          <h2>办理路径预览</h2><p>在共同流程中按事项展开业务分支</p>
-          <div class="mini-trunk"><span>登记问题</span><i aria-hidden="true"></i><span>确认承接</span><i aria-hidden="true"></i><strong>按事项核查</strong></div>
-          <div class="mini-branches"><span>催收争议</span><span>协商与困难支持</span><span>扣款与授权争议</span></div>
-        </div>
-      </div>
-      <section class="home-framework" aria-labelledby="home-stages">
-        <h2 id="home-stages">共同办理框架</h2>
-        <p class="muted">从当前环节进入，根据实际情况展开分支或回查。</p>
-        <div id="home-stage-list" class="panel stage-list"></div>
-      </section>
-      <div class="secondary-grid">
-        <a class="panel secondary-card" href="#cases"><strong>案例示例</strong><span>查看 A、B、C、D 如何对应具体办理分支。</span></a>
-        <a class="panel secondary-card" href="#sources"><strong>研究依据</strong><span>了解共同框架与业务节点的来源。</span></a>
+        <h1 id="home-title" tabindex="-1">投诉办理交互流程手册</h1>
+        <p>对照手头的一笔投诉，找到该查的材料、可能漏掉的环节和下一步。</p>
+        <a class="button primary" href="#guide">进入流程手册</a>
       </div>
     </section>
     <section data-page="guide" aria-labelledby="guide-title" hidden>
       <p id="guide-crumb" class="crumb"></p>
       <h1 id="guide-title" tabindex="-1">共同办理流程</h1>
       <p id="guide-intro" class="intro muted"></p>
-      <section id="guide-stages" class="panel stage-panel" aria-label="共同办理流程"><strong>共同办理流程</strong><div id="guide-stage-list" class="stage-list"></div></section>
-      <div id="overview" class="panel overview"></div>
+      <div id="guide-entry" class="guide-start" hidden>
+        <a class="panel entry-card recommended" href="#guide/G01">
+          <strong>我还不知道问题出在哪</strong>
+          <span>从投诉记录开始，先确认客户反映的每件事有没有登记。</span>
+          <span class="entry-action">从核对投诉记录开始 <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="panel entry-card" href="#guide/questions">
+          <strong>我想核对一个具体问题</strong>
+          <span>例如客户说没有收到答复，或退款有没有真正到账。</span>
+          <span class="entry-action">按问题定位 <span aria-hidden="true">→</span></span>
+        </a>
+        <a class="text-back entry-overview" href="#guide/overview">查看完整流程图</a>
+      </div>
+      <div id="guide-questions" class="guide-start" hidden>
+        <a class="panel question-card" href="#guide/G01">客户反映的问题有没有漏记？</a>
+        <a class="panel question-card" href="#guide/G02">这件事现在由谁跟进？</a>
+        <a class="panel question-card" href="#guide/G03">扣款、催收或协商情况有没有查清？</a>
+        <a class="panel question-card" href="#guide/G04">处理意见有没有依据？</a>
+        <a class="panel question-card" href="#guide/G05">答复有没有漏项？客户实际收到吗？</a>
+        <a class="panel question-card" href="#guide/G06">答应的措施有没有落实？</a>
+        <a class="panel question-card" href="#guide/G07">客户收到答复后还有异议，回查哪里？</a>
+        <a class="panel question-card" href="#guide/G08">还有什么待办？能办结吗？</a>
+        <a class="text-back entry-overview" href="#guide">返回选择检查方式</a>
+      </div>
+      <div id="overview" class="panel overview guide-overview" hidden></div>
       <div id="active-guide" hidden>
         <div class="guide-grid">
           <section id="detail-panel" class="panel detail-panel" aria-labelledby="detail-title">
@@ -53,12 +60,11 @@
             <div id="detail-body"></div>
           </section>
           <section class="panel map-panel" aria-labelledby="map-title">
-            <div class="panel-heading"><h2 id="map-title">全流程分支总览</h2><a class="text-back" href="#guide">返回流程总览</a></div>
+            <div class="panel-heading"><h2 id="map-title">全流程分支总览</h2><a class="text-back" href="#guide/overview">查看完整流程图</a></div>
             <div id="trail" class="trail" aria-label="当前浏览路径"></div>
             <div id="branch-map"></div>
           </section>
         </div>
-        <div id="related" class="panel related" hidden></div>
       </div>
     </section>
     <section data-page="cases" aria-labelledby="cases-title" hidden>
