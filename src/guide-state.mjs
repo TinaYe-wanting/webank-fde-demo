@@ -43,6 +43,9 @@ export function routeFrom(hash) {
   if (name !== 'guide') {
     return { page: ['home', 'cases', 'sources'].includes(name) ? name : 'home', path: [] };
   }
+  if (segments.length === 1 && (segments[0] === 'questions' || segments[0] === 'overview')) {
+    return { page: 'guide', path: [], view: segments[0] };
+  }
   const path = [];
   for (const segment of segments) {
     const [id, choice] = segment.split('~');
