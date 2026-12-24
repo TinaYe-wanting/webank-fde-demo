@@ -3,135 +3,78 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#193b55">
-  <title>投诉办理复核交互手册 · 微众 FDE</title>
+  <meta name="theme-color" content="#19364e">
+  <title>投诉办理交互流程手册 · 微众 FDE</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <a class="skip-link" href="#main">跳到主要内容</a>
+  <a class="skip" href="#main">跳到主要内容</a>
   <header class="site-header">
-    <div class="wrap site-header-inner">
-      <a class="brand" href="#home">
-        <span class="brand-mark" aria-hidden="true">FDE</span>
-        <span><strong>投诉办理复核交互手册</strong><small>深圳大学课程研究原型</small></span>
-      </a>
-      <span class="chip simulation"><span class="indicator" aria-hidden="true"></span>模拟数据</span>
+    <div class="wrap header-row">
+      <a class="brand" href="#home"><span class="brand-mark">FDE</span><span><strong>投诉办理交互流程手册</strong><small>微众 FDE · 课程研究原型</small></span></a>
+      <nav aria-label="网站导航"><a href="#guide">流程手册</a><a href="#cases">案例示例</a><a href="#sources">研究依据</a></nav>
     </div>
   </header>
-  <main class="wrap" id="main" tabindex="-1">
-    <section class="page home" data-page="home" aria-labelledby="home-title">
+  <main class="wrap" id="main">
+    <section data-page="home" aria-labelledby="home-title">
       <div class="hero">
-        <h1 id="home-title" tabindex="-1">投诉办理复核交互手册</h1>
-        <p>按事项对照已有记录，确认哪些已经有依据，哪些需要补查、补答或继续跟进。</p>
-      </div>
-      <div class="entry-grid">
-        <a class="entry-card entry-primary" href="#review">
-          <span class="chip tone-active">模拟体验</span>
-          <h2>对照办理记录进行复核</h2>
-          <p>选事项与模拟记录包，查看现有办理进展，逐项核对证据。</p>
-          <span class="entry-cta">进入复核 <span aria-hidden="true">→</span></span>
-        </a>
-        <a class="entry-card" href="#cases">
-          <span class="chip tone-neutral">案例演练</span>
-          <h2>使用模拟案例学习</h2>
-          <p>按业务模块选择案例，练习处理缺证、告知和协作。</p>
-          <span class="entry-cta">查看案例 <span aria-hidden="true">→</span></span>
-        </a>
-      </div>
-      <a class="text-link framework-link" href="#framework">查看共同办理框架 <span aria-hidden="true">→</span></a>
-    </section>
-
-    <section class="page" data-page="review" aria-labelledby="review-title" hidden>
-      <a class="back-link" href="#home">← 返回首页</a>
-      <h1 id="review-title" tabindex="-1">对照办理记录进行复核</h1>
-      <p class="page-intro">先选事项，再查看模拟记录包。涉及多个事项时，在同一工单内切换核查。</p>
-      <ul class="module-grid">
-        <li class="panel module-card"><h2>催收及债务联系争议</h2><p>核对联系主体、联系记录和告知情况。</p><span class="chip tone-neutral">模拟记录包待接入</span></li>
-        <li class="panel module-card"><h2>还款协商与困难支持</h2><p>核对协商进度、沟通内容和协作结果。</p><span class="chip tone-neutral">模拟记录包待接入</span></li>
-        <li class="panel module-card available"><h2>扣款及授权争议</h2><p>分项复核交易、历史授权、当前权限和退款执行。</p><a class="button primary" href="#review-d">查看 D 模拟记录包 <span aria-hidden="true">→</span></a></li>
-      </ul>
-    </section>
-
-    <section class="page" data-page="cases" aria-labelledby="cases-title" hidden>
-      <a class="back-link" href="#home">← 返回首页</a>
-      <h1 id="cases-title" tabindex="-1">使用模拟案例学习</h1>
-      <p class="page-intro">案例提供练习材料。选择案例后，使用同一个复核工作台。</p>
-      <ul class="module-grid">
-        <li class="panel module-card"><h2>催收及债务联系争议</h2><ul class="case-list"><li><strong>B · 催收联系核查</strong><span class="chip tone-neutral">待接入</span></li></ul></li>
-        <li class="panel module-card"><h2>还款协商与困难支持</h2><ul class="case-list"><li><strong>C · 协商进度与困难支持</strong><span class="chip tone-neutral">待接入</span></li></ul></li>
-        <li class="panel module-card available"><h2>扣款及授权争议</h2><ul class="case-list">
-          <li><strong>A · 跨渠道承接与答复遗漏</strong><span class="chip tone-neutral">待接入</span></li>
-          <li><a class="text-link" href="#case-d">D · 历史授权补查 <span aria-hidden="true">→</span></a></li>
-        </ul></li>
-      </ul>
-    </section>
-
-    <section class="page" data-page="framework" aria-labelledby="framework-title" hidden>
-      <a class="back-link" href="#home">← 返回首页</a>
-      <h1 id="framework-title" tabindex="-1">共同办理框架</h1>
-      <p class="page-intro">G01–G08 是共通任务。根据事项进入相应节点，缺证或收到异议时回到受影响的节点。</p>
-      <ol id="framework-list" class="framework-grid"></ol>
-    </section>
-
-    <section class="page" data-page="package" aria-labelledby="package-title" hidden>
-      <a id="package-back" class="back-link" href="#review">← 返回事项选择</a>
-      <p class="eyebrow">预设模拟记录包</p>
-      <h1 id="package-title" tabindex="-1">案例 D · 扣款及授权争议</h1>
-      <p class="page-intro">先查看工单带入的原有记录，再进入本轮复核。</p>
-      <div id="package-facts" class="item-grid" aria-live="polite"></div>
-      <p id="package-note" class="muted" role="status"></p>
-      <a id="start-workbench" class="button primary" href="#run-review" hidden>带入记录并开始复核 <span aria-hidden="true">→</span></a>
-    </section>
-
-    <section class="page" data-page="workbench" aria-labelledby="workbench-title" hidden>
-      <a id="workbench-back" class="back-link" href="#review-d">← 返回模拟记录包</a>
-      <div class="workspace-head">
-        <div><p id="entry-mode" class="eyebrow"></p><h1 id="workbench-title" tabindex="-1">案例 D · 扣款及授权争议</h1></div>
-        <div class="workspace-actions">
-          <button id="reset-case" class="button quiet" type="button" disabled>重置工单</button>
-          <button id="save-progress" class="button secondary" type="button" disabled>保存进度</button>
-          <button id="show-summary" class="button primary" type="button" disabled>办理复核小结</button>
+        <div>
+          <h1 id="home-title" tabindex="-1">投诉办理交互流程手册</h1>
+          <p>对照投诉办理流程，查看可能遗漏的事项。<br>选择实际情况，找到相应动作和回查位置。</p>
+          <a class="button primary" href="#guide">进入流程手册</a>
+        </div>
+        <div class="hero-map" aria-label="办理路径预览">
+          <h2>办理路径预览</h2><p>在共同流程中按事项展开业务分支</p>
+          <div class="mini-trunk"><span>登记问题</span><i aria-hidden="true"></i><span>确认承接</span><i aria-hidden="true"></i><strong>按事项核查</strong></div>
+          <div class="mini-branches"><span>催收争议</span><span>协商与困难支持</span><span>扣款与授权争议</span></div>
         </div>
       </div>
-      <p id="notice" class="notice" role="status" aria-live="polite">正在读取模拟记录…</p>
-      <div id="workspace-content" hidden>
-        <section class="item-selector" aria-labelledby="items-title">
-          <h2 id="items-title">本单事项</h2>
-          <div id="items" class="item-grid"></div>
-        </section>
-        <div class="workspace-grid">
-          <section class="panel graph-panel" aria-labelledby="graph-title">
-            <div class="panel-heading">
-              <h2 id="graph-title">办理复核路径</h2>
-              <span id="stage-label" class="chip tone-neutral"></span>
-            </div>
-            <div id="confirmed-path" class="confirmed-path" aria-label="已确认的路径"></div>
-            <button id="current-node" class="node-card current-node" type="button"></button>
-            <div id="flow-branches" class="flow-branches" aria-label="可预览的检查分支"></div>
-          </section>
+      <section class="home-framework" aria-labelledby="home-stages">
+        <h2 id="home-stages">共同办理框架</h2>
+        <p class="muted">从当前环节进入，根据实际情况展开分支或回查。</p>
+        <div id="home-stage-list" class="panel stage-list"></div>
+      </section>
+      <div class="secondary-grid">
+        <a class="panel secondary-card" href="#cases"><strong>案例示例</strong><span>查看 A、B、C、D 如何对应具体办理分支。</span></a>
+        <a class="panel secondary-card" href="#sources"><strong>研究依据</strong><span>了解共同框架与业务节点的来源。</span></a>
+      </div>
+    </section>
+    <section data-page="guide" aria-labelledby="guide-title" hidden>
+      <p id="guide-crumb" class="crumb"></p>
+      <h1 id="guide-title" tabindex="-1">共同办理流程</h1>
+      <p id="guide-intro" class="intro muted"></p>
+      <section id="guide-stages" class="panel stage-panel" aria-label="共同办理流程"><strong>共同办理流程</strong><div id="guide-stage-list" class="stage-list"></div></section>
+      <div id="overview" class="panel overview"></div>
+      <div id="active-guide" hidden>
+        <div class="guide-grid">
           <section id="detail-panel" class="panel detail-panel" aria-labelledby="detail-title">
-            <div class="panel-heading">
-              <h2 id="detail-title" tabindex="-1">节点详情</h2>
-            </div>
-            <div id="details"></div>
-            <div class="detail-actions"><button id="confirm-action" class="button primary" type="button" disabled>确认本次操作</button></div>
+            <p class="eyebrow">当前节点操作</p>
+            <h2 id="detail-title" tabindex="-1"></h2>
+            <div id="detail-body"></div>
+          </section>
+          <section class="panel map-panel" aria-labelledby="map-title">
+            <div class="panel-heading"><h2 id="map-title">全流程分支总览</h2><a class="text-back" href="#guide">返回流程总览</a></div>
+            <div id="trail" class="trail" aria-label="当前浏览路径"></div>
+            <div id="branch-map"></div>
           </section>
         </div>
-        <div class="accordion-grid">
-          <details class="panel accordion"><summary>待办与后续动作 <span id="task-count" class="count"></span></summary><div id="tasks"></div></details>
-          <details class="panel accordion"><summary>操作记录 <span id="record-count" class="count"></span></summary><ol id="records" class="records"></ol></details>
-        </div>
+        <div id="related" class="panel related" hidden></div>
       </div>
-      <dialog id="summary-dialog" class="summary-dialog" aria-labelledby="summary-title">
-        <div class="dialog-heading">
-          <div><h2 id="summary-title">办理复核小结</h2><p id="summary-platform" class="muted"></p></div>
-          <form method="dialog"><button class="button secondary" type="submit">关闭</button></form>
-        </div>
-        <div id="summary-body"></div>
-      </dialog>
+    </section>
+    <section data-page="cases" aria-labelledby="cases-title" hidden>
+      <p class="crumb"><a href="#home">首页</a> / 案例示例</p>
+      <h1 id="cases-title" tabindex="-1">案例示例</h1>
+      <p class="intro muted">案例用于理解具体检查点及其分支。</p>
+      <div id="case-list" class="case-grid"></div>
+    </section>
+    <section data-page="sources" aria-labelledby="sources-title" hidden>
+      <p class="crumb"><a href="#home">首页</a> / 研究依据</p>
+      <h1 id="sources-title" tabindex="-1">研究依据</h1>
+      <p class="intro muted">查看共同任务和扣款授权分支如何从案例研究中形成。</p>
+      <div id="source-list" class="case-grid"></div>
     </section>
   </main>
-  <footer class="site-footer"><div class="wrap">微众 FDE · 投诉办理复核交互手册</div></footer>
-  <script type="module" src="./src/ui/workbench.js"></script>
+  <footer class="wrap footer">微众 FDE 课程研究项目 · 办理参考原型</footer>
+  <script type="module" src="./src/guide.mjs"></script>
 </body>
 </html>
